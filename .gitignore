@@ -1,0 +1,56 @@
+# Git Ignore Rules
+
+# OS
+.DS_Store
+Thumbs.db
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.iml
+
+# Build outputs
+dist/
+build/
+target/
+node_modules/
+
+# Logs
+*.log
+logs/
+
+# Environment
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE Settings
+.settings/
+.project
+.classpath
+.gradle/
+
+# Temporary files
+temp/
+tmp/
+*.tmp
+
+# Dependencies
+node_modules/
+/backend/.m2/
+
+# Local database
+*.db
+*.sqlite
+
+# Archives
+*.zip
+*.tar.gz
+*.rar

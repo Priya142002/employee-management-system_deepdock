@@ -1,0 +1,27 @@
+FROM openjdk:17-jdk-slim
+
+# Set working directory
+WORKDIR /app
+
+# Copy Maven build file
+COPY backend/pom.xml .
+
+# Copy source code
+COPY backend/src ./src
+
+# Copy Maven wrapper if available, otherwise Maven will be used from image
+RUN apt-get update && apt-get install -y maven && rm -rf /var/lib/apt/lists/*
+
+# Build the application
+RUN mvn clean package -DskipTests
+
+# Expose port
+EXPOSE 8080
+
+# Set environment variables
+ENV SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/employee_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+ENV SPRING_DATASOURCE_USERNAME=root
+ENV SPRING_DATASOURCE_PASSWORD=root123
+
+# Run the application
+CMD ["java", "-jar", "target/employee-management-system-1.0.0.jar"]

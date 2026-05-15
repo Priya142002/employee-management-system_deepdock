@@ -1,0 +1,99 @@
+name: Pull Request Workflow
+
+on:
+  pull_request:
+    branches: [ main, develop ]
+    types: [opened, synchronize, reopened]
+
+jobs:
+  check-pr:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+      with:
+        fetch-depth: 0
+    
+    - name: Verify PR has description
+      run: |
+        if [ -z "${{ github.event.pull_request.body }}" ]; then
+          echo "PR description is required"
+          exit 1
+        fi
+    
+    - name: Add PR labels
+      uses: actions/github-script@v6
+      with:
+        script: |
+          const files = await github.rest.pulls.listFiles({
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            pull_number: context.issue.number,
+          });
+          
+          const labels = new Set();
+          
+          files.data.forEach(file => {
+            if (file.filename.startsWith('frontend/')) {
+              labels.add('frontend');
+            } else if (file.filename.startsWith('backend/')) {
+              labels.add('backend');
+            }
+            if (file.filename.includes('.md') || file.filename.includes('docs/')) {
+              labels.add('documentation');
+            }
+          });
+          
+          if (labels.size > 0) {
+            await github.rest.issues.addLabels({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              labels: Array.from(labels),
+            });
+          }
+
+  build-and-test:
+    needs: check-pr
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up JDK 17
+      uses: actions/setup-java@v3
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+        cache: maven
+    
+    - name: Set up Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+        cache: 'npm'
+        cache-dependency-path: frontend/package-lock.json
+    
+    - name: Build Backend
+      run: |
+        cd backend
+        mvn clean install -DskipTests
+    
+    - name: Build Frontend
+      run: |
+        cd frontend
+        npm install
+        npm run build
+    
+    - name: Add build status comment
+      if: always()
+      uses: actions/github-script@v6
+      with:
+        script: |
+          const status = '${{ job.status }}' === 'success' ? '✅ Build Successful' : '❌ Build Failed';
+          github.rest.issues.createComment({
+            issue_number: context.issue.number,
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            body: `${status}\n\nBuild Status: ${{ job.status }}`
+          });

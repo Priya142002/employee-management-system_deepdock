@@ -1,0 +1,148 @@
+{
+  "projectName": "Employee Management System",
+  "version": "1.0.0",
+  "description": "Full-stack Employee Management System built with React and Spring Boot",
+  "documentation": {
+    "enabled": true,
+    "outputDirectory": "./docs",
+    "autoGenerate": true,
+    "updateInterval": "continuous"
+  },
+  "codeAnalysis": {
+    "enabled": true,
+    "scanLayers": true,
+    "architecture": "three-tier",
+    "patterns": ["MVC", "Repository", "Service", "Component"]
+  },
+  "frontendConfig": {
+    "framework": "React",
+    "buildTool": "Vite",
+    "sourceDirectory": "./frontend/src",
+    "components": [
+      "App.jsx",
+      "EmployeeForm.jsx",
+      "EmployeeList.jsx"
+    ],
+    "services": ["employeeService.js"]
+  },
+  "backendConfig": {
+    "framework": "Spring Boot",
+    "language": "Java",
+    "buildTool": "Maven",
+    "sourceDirectory": "./backend/src/main/java/com/deepdock/ems",
+    "packages": {
+      "controller": "controller",
+      "service": "service",
+      "repository": "repository",
+      "entity": "entity",
+      "dto": "dto",
+      "exception": "exception"
+    }
+  },
+  "databaseConfig": {
+    "type": "MySQL",
+    "name": "employee_db",
+    "tables": ["employees"]
+  },
+  "api": {
+    "baseUrl": "/api",
+    "version": "v1",
+    "endpoints": [
+      {
+        "method": "GET",
+        "path": "/employees",
+        "description": "Get all employees"
+      },
+      {
+        "method": "GET",
+        "path": "/employees/{id}",
+        "description": "Get employee by ID"
+      },
+      {
+        "method": "POST",
+        "path": "/employees",
+        "description": "Create new employee"
+      },
+      {
+        "method": "PUT",
+        "path": "/employees/{id}",
+        "description": "Update employee"
+      },
+      {
+        "method": "DELETE",
+        "path": "/employees/{id}",
+        "description": "Delete employee"
+      },
+      {
+        "method": "GET",
+        "path": "/employees/department/{department}",
+        "description": "Get employees by department"
+      }
+    ]
+  },
+  "gitHub": {
+    "enabled": true,
+    "repository": "employee-management-system_deepdock",
+    "workflowAutomation": true,
+    "autoCommit": false,
+    "prSupport": true,
+    "documentationSync": true
+  },
+  "features": {
+    "employeeManagement": {
+      "create": true,
+      "read": true,
+      "update": true,
+      "delete": true
+    },
+    "filtering": {
+      "byDepartment": true,
+      "byPosition": true
+    },
+    "validation": {
+      "clientSide": true,
+      "serverSide": true
+    },
+    "errorHandling": {
+      "clientSide": true,
+      "serverSide": true,
+      "centralized": true
+    }
+  },
+  "deployment": {
+    "frontend": {
+      "platform": "Vercel | Netlify | Static Hosting",
+      "buildCommand": "npm run build",
+      "startCommand": "npm run preview"
+    },
+    "backend": {
+      "platform": "Heroku | AWS | Azure",
+      "buildCommand": "mvn clean package",
+      "startCommand": "java -jar target/employee-management-system-1.0.0.jar"
+    }
+  },
+  "documentation": {
+    "readme": "./README.md",
+    "setupGuide": "./docs/setup.md",
+    "apiDocs": "./docs/api.md",
+    "architecture": "./docs/architecture.md"
+  },
+  "tools": {
+    "deepdocs": {
+      "enabled": true,
+      "features": [
+        "Code Analysis",
+        "Documentation Generation",
+        "Architecture Visualization",
+        "API Documentation",
+        "GitHub Integration"
+      ]
+    }
+  },
+  "metadata": {
+    "createdAt": "2024-05-15",
+    "updatedAt": "2024-05-15",
+    "author": "Deepdock Team",
+    "license": "MIT"
+  }
+}
